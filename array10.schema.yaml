@@ -27,14 +27,11 @@ engine:                    # 輸入引擎設定，即掛接組件的「處方」
     - abc_segmentor        # ※ 標識常規的文字段落
     - punct_segmentor      # ※ 標識句讀段落
     - fallback_segmentor   # ※ 標識其他未標識段落
-    - echo_translator      # ※ 沒有其他候選字時，回顯輸入碼
-    - punct_translator     # ※ 轉換標點符號
-    - script_translator    # ※ 腳本翻譯器，用於拼音等基於音節表的輸入方案
-    - reverse_lookup_translator  # ※ 反查翻譯器，用另一種編碼方案查碼
   filters:                 # 四、這批組件過濾翻譯的結果
     - simplifier           # ※ 繁簡轉換
     - uniquifier           # ※ 過濾重複的候選字，有可能來自繁簡轉換
   translators:             # 三、這批組件翻譯特定類型的編碼段爲一組候選文字
+    - punct_translator     # ※ 轉換標點符號
     - echo_translator      # ※ 沒有其他候選字時，回顯輸入碼
     - table_translator
 
